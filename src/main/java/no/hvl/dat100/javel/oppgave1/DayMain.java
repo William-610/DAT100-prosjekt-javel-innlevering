@@ -16,13 +16,44 @@ public class DayMain {
         System.out.println("==============");
         System.out.println();
 
-        /*
-        TODO
 
-         Write code that tests the methods you implement in the DailyPower class
-         Remember to teste the methods as you implement them
-         Remember to also to check that you get the expected results
-         */
+        System.out.println("a) Power prices:");
+        DailyPower.printPowerPrices(powerprices_day);
+
+        System.out.println("\nb) Power usage:");
+        DailyPower.printPowerUsage(powerusage_day);
+
+        System.out.println("\nc) Total power usage for the day:");
+        double totalUsage = DailyPower.computePowerUsage(powerusage_day);
+        System.out.println(totalUsage + " kWh");
+
+        System.out.println("\nd) Total power price for the day:");
+        double totalPrice = DailyPower.computeSpotPrice(powerusage_day, powerprices_day);
+        System.out.println(totalPrice + " kr");
+
+        System.out.println("\ne) Power support for the day:");
+        double totalSupport = DailyPower.computePowerSupport(powerusage_day, powerprices_day);
+        System.out.println(totalSupport + " kr");
+
+        System.out.println("\nf) Norgespris (flat rate) for the day:");
+        double norgesPris = DailyPower.computeNorgesPrice(powerusage_day);
+        System.out.println(norgesPris + " kr");
+
+        System.out.println("\ng) Peak usage during the day:");
+        double peak = DailyPower.findPeakUsage(powerusage_day);
+        System.out.println(peak + " kWh");
+
+        System.out.println("\nh) Average usage during the day:");
+        double avg = DailyPower.findAvgPower(powerusage_day);
+        System.out.println(avg + " kWh");
+
+
+
+
+
+
+
+
 
     }
 }

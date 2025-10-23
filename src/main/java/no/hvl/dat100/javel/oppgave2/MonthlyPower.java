@@ -7,14 +7,32 @@ public class MonthlyPower {
     // a) print power usage for a month
     public static void print_PowerUsage(double[][] usage) {
 
-        // TODO
+        for (int day = 0; day < usage.length; day++) {
+            System.out.println("Day " + (day + 1) + ":");
+
+            for (int hour = 0; hour < usage[day].length; hour++) {
+                System.out.print(usage[day][hour] + " ");
+            }
+
+            System.out.println();
+        }
+
 
     }
 
     // b) print power prices for a month
     public static void print_PowerPrices(double[][] prices) {
 
-        // TODO
+        for (int day = 0; day < prices.length; day++) {
+            System.out.println("Day " + (day + 1) + ":");
+
+            for (int hour = 0; hour < prices[day].length; hour++) {
+                System.out.print(prices[day][hour] + " ");
+            }
+
+            System.out.println(); // ny linje etter hver dag
+        }
+
 
     }
 
@@ -23,7 +41,12 @@ public class MonthlyPower {
 
         double sum = 0;
 
-        // TODO
+        for (int day = 0; day < usage.length; day++) {
+            for (int hour = 0; hour < usage[day].length; hour++) {
+                sum += usage[day][hour];
+            }
+        }
+
 
         return sum;
     }
@@ -34,7 +57,14 @@ public class MonthlyPower {
         boolean exceeded = false;
         double usage = 0;
 
-        // TODO
+        for (int day = 0; day < powerusage.length; day++) {
+            for (int hour = 0; hour < powerusage[day].length; hour++) {
+                if (powerusage[day][hour] > threshold) {
+                    exceeded = true;
+                }
+            }
+        }
+
 
         return exceeded;
     }
@@ -44,17 +74,27 @@ public class MonthlyPower {
 
         double price = 0;
 
-        // TODO
-
-        return price;
+        for (int day = 0; day < usage.length; day++) {
+            for (int hour = 0; hour < usage[day].length; hour++) {
+                price += usage[day][hour] * prices[day][hour];
+            }
+        }
+            return price;
     }
+
+
 
     // f) power support for the month
     public static double computePowerSupport(double[][] usage, double[][] prices) {
 
         double support = 0;
 
-        // TODO
+        for (int day = 0; day < usage.length; day++) {
+            for (int hour = 0; hour < usage[day].length; hour++) {
+                support += DailyPower.getSupport(usage[day][hour], prices[day][hour]);
+            }
+        }
+
 
         return support;
     }
@@ -64,7 +104,13 @@ public class MonthlyPower {
 
         double price = 0;
 
-        // TODO
+        final double FLAT = 0.5; // kr/kWh
+        for (int day = 0; day < usage.length; day++) {
+            for (int hour = 0; hour < usage[day].length; hour++) {
+                price += usage[day][hour] * FLAT;
+            }
+        }
+
 
         return price;
     }
